@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm test *)",
+      "PowerShell($env:PATH = $env:PATH + \";C:\\\\Program Files\\\\nodejs\"; Set-Location \"c:\\\\allcode\\\\commune-java-react\\\\frontend\"; & \"C:\\\\Program Files\\\\nodejs\\\\npx.cmd\" vitest run 2>&1 | Select-String -Pattern \"passed|failed|error|Tests|Files\" | Select-Object -Last 15)",
+      "PowerShell($env:PATH = $env:PATH + \";C:\\\\Program Files\\\\nodejs\"; Set-Location \"c:\\\\allcode\\\\commune-java-react\\\\frontend\"; & \"C:\\\\Program Files\\\\nodejs\\\\node.exe\" --max-old-space-size=4096 ./node_modules/.bin/vitest run 2>&1)",
+      "PowerShell($env:PATH = $env:PATH + \";C:\\\\Program Files\\\\nodejs\"; Set-Location \"c:\\\\allcode\\\\commune-java-react\\\\frontend\"; $env:NODE_OPTIONS=\"--max-old-space-size=4096\"; & \"C:\\\\Program Files\\\\nodejs\\\\npx.cmd\" vitest run 2>&1)",
+      "PowerShell($env:PATH = $env:PATH + \";C:\\\\Program Files\\\\nodejs\"; Set-Location \"c:\\\\allcode\\\\commune-java-react\\\\frontend\"; & \"C:\\\\Program Files\\\\nodejs\\\\npx.cmd\" vitest run 2>&1)"
+    ]
+  }
+}

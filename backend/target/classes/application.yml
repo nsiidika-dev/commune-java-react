@@ -1,0 +1,83 @@
+spring:
+  application:
+    name: commune-backend
+
+  profiles:
+    active: dev
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/commune}
+    username: ${DB_USER:commune}
+    password: ${DB_PASS:commune}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    enabled: true
+
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=1000,expireAfterWrite=5m
+
+  data:
+    web:
+      pageable:
+        default-page-size: 20
+        max-page-size: 100
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:communeSecretKeyMustBeAtLeast256BitsLongForHS256Algorithm1234567890}
+    access-token-expiry-ms: 1800000       # 30 minutes
+    refresh-token-expiry-ms: 604800000    # 7 days
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
+  base-url: ${APP_BASE_URL:http://localhost:8080}
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when-authorized
+
+logging:
+  level:
+    com.commune: DEBUG
+    org.springframework.security: INFO
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+  jpa:
+    show-sql: false
+  cache:
+    caffeine:
+      spec: maximumSize=5000,expireAfterWrite=10m
+
+logging:
+  level:
+    com.commune: INFO
