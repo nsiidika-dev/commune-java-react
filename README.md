@@ -33,15 +33,14 @@ docker compose up postgres -d
 This starts a PostgreSQL 16 container with:
 - Host: `localhost:5432`
 - Database: `commune`
-- User: `commune`
-- Password: `commune`
+
 
 Data is persisted in the `postgres_data` Docker volume between restarts.
 
 **Option B — Local PostgreSQL**
 
 ```sql
--- Run in psql as a superuser (e.g. postgres)
+-- Run in psql as a superuser
 CREATE DATABASE commune OWNER commune;
 ```
 
@@ -58,7 +57,7 @@ Open `.env` and set at minimum:
 ```dotenv
 DB_URL=jdbc:postgresql://localhost:5432/commune
 DB_USER=commune
-DB_PASS=commune
+DB_PASS=
 
 # Generate a secure random string (minimum 32 characters)
 JWT_SECRET=replaceWithAtLeast256BitRandomSecret
