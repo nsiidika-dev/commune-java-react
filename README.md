@@ -41,8 +41,7 @@ Data is persisted in the `postgres_data` Docker volume between restarts.
 **Option B — Local PostgreSQL**
 
 ```sql
--- Run in psql as a superuser (e.g. postgres) using Kingsley@76
-CREATE USER commune WITH PASSWORD 'commune';
+-- Run in psql as a superuser (e.g. postgres)
 CREATE DATABASE commune OWNER commune;
 ```
 
